@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1781679097479",
+    "category": "Категорія 1",
+    "name": "ket",
+    "description": "иьбсьмюм",
+    "price": 9,
+    "image": "./1.png",
+    "createdAt": "2026-06-17T06:51:37.487Z"
+  },
+  {
+    "id": "1781680272641",
+    "category": "Категорія 2",
+    "name": ".l.l;",
+    "description": "иьбсьмюм",
+    "price": 8,
+    "image": null,
+    "createdAt": "2026-06-17T07:11:12.641Z"
+  },
+  {
+    "id": "1781683418881",
+    "category": "Категорія 1",
+    "name": "jjlkl",
+    "description": "иьбсьмюм",
+    "price": 7,
+    "image": null,
+    "createdAt": "2026-06-17T08:03:38.900Z"
+  },
+  {
+    "id": "1781697261299",
+    "category": "electronics",
+    "name": "jjlkl",
+    "description": "ціі",
+    "price": 3,
+    "image": null,
+    "createdAt": "2026-06-17T11:54:21.299Z"
+  },
+  {
+    "id": "1781799388916",
+    "category": "electronics",
+    "name": "ket",
+    "description": "ціі",
+    "price": 4,
+    "image": null,
+    "createdAt": "2026-06-18T16:16:28.930Z"
+  },
+  {
+    "id": "1781799414425",
+    "category": "clothing",
+    "name": "jjlkl",
+    "description": "ціі",
+    "price": 18,
+    "image": null,
+    "createdAt": "2026-06-18T16:16:54.425Z"
+  }
+]

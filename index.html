@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .products {
+            margin-top: 20px;
+        }
+        .product {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        input {
+            display: block;
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 200px;
+        }
+        .form-group{
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        form{
+            margin-bottom: 20px;
+            border: 1px solid #000000;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+    <button id="login">Login</button>
+    <button id="get-products">get products</button>
+
+    <div class="form-group">
+        <form id="product-form">
+            <h4>Add new product</h4>
+            <input type="text" id="product-name" placeholder="Product Name">
+            <input type="text" id="product-description" placeholder="Product Description">
+            <input type="number" id="product-price" placeholder="Product Price">
+            <button type="submit">Add Product</button>
+        </form>
+        <form id="delete-product-form">
+            <h4>Delete product</h4>
+            <input type="text" id="product-id" placeholder="Product ID">
+            <button type="submit">Delete Product</button>
+        </form>
+    </div>
+
+    <div class="products"></div>
+
+    <script>
+
+        // ADMINISTRATOR SCRIPTS
+        document.getElementById('login').addEventListener('click', () => {
+            fetch('http://localhost:3000/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    login: 'admin',
+                    password: 'admin123'
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    token = data.token;
+                    saveToken(token)
+                })
+        });
+
+        function saveToken(newToken) {
+            // localStorage.setItem('tokenID', newToken);
+            localStorage.tokenID = newToken;
+        }
+
+        let token = null;
+
+        if(localStorage.getItem('tokenID')) {
+            token = localStorage.getItem('tokenID');
+        }
+
+        document.getElementById('product-form').addEventListener('submit', (e) => {
+           
+            const name = document.getElementById('product-name').value;
+            const description = document.getElementById('product-description').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+
+            fetch('http://localhost:3000/api/products', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ 
+                    name: name, 
+                    description, 
+                    price
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    getProducts(); // Refresh product list after adding new product
+                })
+            e.preventDefault();
+        });
+
+        document.getElementById('delete-product-form').addEventListener('submit', (e) => {
+            const productId = document.getElementById('product-id').value;
+
+            fetch(`http://localhost:3000/api/products/${productId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    getProducts(); // Refresh product list after deletion
+                })
+            e.preventDefault();
+        });
+
+
+        // CLIENT SCRIPTS
+        document.getElementById('get-products').addEventListener('click', () => {
+            getProducts();
+        });
+
+        function getProducts() {
+            fetch('http://localhost:3000/api/products')
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    // Display products in the UI
+                    const productsContainer = document.querySelector('.products');
+                    productsContainer.innerHTML = data.map(product => `
+                        <div class="product">
+                            <h3>${product.name}</h3>
+                            <b>${product.id}</b>
+                            <p>${product.description}</p>
+                            <p>Price: $${product.price.toFixed(2)}</p>
+                        </div>
+                    `).join('');
+                })
+        }
+        getProducts();
+    </script>
+</body>
+</html>

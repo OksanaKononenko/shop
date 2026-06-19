@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    body {
+        font-family: Arial, sans-serif;            
+        height: 100vh;
+        background-color: #f0f0f0;
+    }   
+
+
+
+    
+
+    </style>
+</head>
+<body>
+
+   <a href="./index.html">shop</a>/ <a href="./admin.html">admin</a>
+
+    <section>
+<form id="loginForm" method="POST">
+ 
+<input type="text" name="login" id="login" placeholder="Логін" autocomplete="off">
+<input type="password" name="password" id="password" placeholder="Пароль" autocomplete="new-password">
+
+   
+    <button type="submit">Увійти</button>
+</form>
+   </section>
+<section>
+<button id="get-products">Показати товар</button>
+ 
+
+
+<div class="products"></div>
+</section>
+
+<section>
+
+<h2>Додати товар</h2>
+
+  
+
+<label for="category-filter"   >Оберіть категорію:</label>
+<select id="category-filter">
+    <option value="all" >Всі товари</option>
+    <option value="electronics" >Електроніка</option>
+    <option value="clothing"  >Одяг</option>
+    <option value="books"  >Книги</option>
+</select>
+
+<input type="text" id="name" placeholder="Назва товару">
+<input type="text" id="description" placeholder="Опис">
+<input type="number" id="price" placeholder="Ціна">
+
+<button id="add-product">Додати товар</button>
+
+<hr>
+
+<h2>Список товарів</h2>
+
+<div class="products-list"></div>
+
+
+
+</section>
+
+ 
+
+
+
+   <script>
+       
+// 1. ЛОГІН
+const loginForm = document.getElementById('loginForm');
+loginForm.addEventListener('submit', function(event) {
+    event.preventDefault(); 
+    const loginValue = document.getElementById('login').value;
+    const passwordValue = document.getElementById('password').value;
+
+    fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login: loginValue, password: passwordValue })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.token) {
+            localStorage.setItem('authToken', data.token);
+            console.log('Успішний вхід!');
+        } else {
+            alert('Помилка: ' + (data.error || 'Невірні дані'));
+        }
+    })
+    .catch(error => console.error('Помилка:', error));
+});
+
+
+// 2. ОТРИМАННЯ ТОВАРІВ
+function getProducts() {
+    const productsContainer = document.querySelector('.products-list');
+    
+    productsContainer.innerHTML = '<p>Завантаження товарів...</p>';
+
+    fetch('http://localhost:3000/api/products')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Не вдалося завантажити товари');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.length === 0) {
+                productsContainer.innerHTML = '<p>Товарів поки немає.</p>';
+                return;
+            }
+
+            // Повертаємо безпечний вивід даних, щоб уникнути undefined
+            productsContainer.innerHTML = data.map(product => `
+                <div class="product" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px;">
+                    <p style="color: gray; font-size: 12px;">
+                        Категорія: ${product.category || 'Не вказано'} 
+                    </p>
+
+                  
+                    
+
+<img 
+    src="${product.image ? product.image : 'https://dummyimage.com/150x150/cccccc/000000.png&text=No+Photo'}" 
+    onerror="this.onerror=null; this.src='https://dummyimage.com/150x150/cccccc/000000.png&text=No+Photo';"
+    alt="${product.name || 'Товар'}" 
+    style="width: 150px; height: 150px; object-fit: cover; background-color: #eee;"
+>
+
+
+                    <h3>${product.name || 'Без назви'}</h3>
+                    <p>${product.description || 'Опис відсутній'}</p>
+                    <p><strong>Ціна:</strong> $${product.price ? product.price.toFixed(2) : '0.00'}</p>
+                    <button onclick="deleteProduct('${product.id}')">Видалити</button>
+                </div>
+            `).join('');  console.log(data);
+        })
+        .catch(error => {
+            console.error('Помилка:', error);
+            productsContainer.innerHTML = `<p style="color: red;">${error.message}</p>`;
+        });
+}
+
+getProducts();
+
+const selectElement = document.getElementById('category-filter');
+selectElement.addEventListener('change', function(event) {
+    console.log(event.target.value); 
+});
+
+
+// 3. ДОДАВАННЯ ТОВАРУ (Формат JSON - пріоритет на категорії)
+document.getElementById('add-product').addEventListener('click', () => {
+    // 1. Збираємо всі дані у звичайний JavaScript-об'єкт
+ 
+
+
+    const product = {
+        name: document.getElementById('name').value,
+        description: document.getElementById('description').value,
+        price: Number(document.getElementById('price').value),
+        category: document.getElementById('category-filter').value
+    };
+
+    const token = localStorage.getItem('authToken');
+
+    // 2. Відправляємо запит
+    fetch('http://localhost:3000/api/products', {
+        method: 'POST',
+        headers: {
+            // Обов'язково повертаємо Content-Type, щоб сервер зрозумів формат JSON
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}` 
+        },
+        // Перетворюємо наш об'єкт на JSON-рядок
+        body: JSON.stringify(product)
+    })
+    .then(response => {
+        if (!response.ok) throw new Error('Не вдалося додати товар. Помилка сервера.');
+        return response.json();
+    })
+    .then(data => {
+        console.log('Товар успішно додано:', data);
+        getProducts(); // Перемальовуємо список карток
+        
+        // Маленький бонус для зручності: очищаємо поля вводу після успішного збереження
+        document.getElementById('name').value = '';
+        document.getElementById('description').value = '';
+        document.getElementById('price').value = '';
+        document.getElementById('category-filter').value = 'all';
+    })
+    .catch(error => alert(error.message));
+});
+
+
+// 4. ВИДАЛЕННЯ ТОВАРУ
+function deleteProduct(id) {
+    const token = localStorage.getItem('authToken');
+
+    fetch(`http://localhost:3000/api/products/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': `Bearer ${token}` 
+        }
+    })
+    .then(response => {
+        if (response.status === 401) {
+            throw new Error('Ви не авторизовані. Увійдіть у систему.');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Видалено:', data);
+        getProducts(); 
+    })
+    .catch(error => {
+        console.error('Помилка:', error.message);
+        alert(error.message);
+    });
+}
+   </script>
+    
+</body>
+</html>

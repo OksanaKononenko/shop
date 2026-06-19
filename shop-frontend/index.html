@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        } 
+        
+        /* Трохи стилів для карток, щоб вони виглядали гарно */
+        .products-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 200px;
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .product-card button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .product-card button:hover {
+            background-color: #218838;
+        }
+
+        #get-products {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <a href="./index.html">shop</a> / <a href="./admin.html">admin</a>
+    <hr>
+<select id="category-filter">
+    <option value="all">Всі категорії</option>
+</select>
+    <section>
+        <button id="get-products">Показати товари</button>
+        
+        <div id="products-container" class="products-container"></div>
+    </section>
+
+    <!-- <script>
+   document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('products-container');
+
+    // ВИПРАВЛЕНО: Змінили адресу на ту, яку очікує твій бекенд (додали /api)
+    fetch('http://localhost:3000/api/products')
+        .then(response => {
+            if (!response.ok) throw new Error('Помилка завантаження товарів');
+            return response.json();
+        })
+        .then(products => {
+            // Якщо товарів немає, показуємо повідомлення
+            if (products.length === 0) {
+                container.innerHTML = '<p>Товарів поки немає.</p>';
+                return;
+            }
+
+            // Малюємо картки
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.border = '1px solid #ccc';
+                card.style.padding = '15px';
+                card.style.borderRadius = '8px';
+                card.style.margin = '10px';
+                card.style.display = 'inline-block';
+                
+                card.innerHTML = `
+                 <p>${product.category}</p>
+                    <img src="${product.img}" alt="${product.name}" style="width: 150px; height: 150px; object-fit: cover;">
+                    <h3>${product.name}</h3>
+                    <p>Ціна: <strong>${product.price} грн</strong></p>
+                    <button>Купити</button>
+                `;
+                container.appendChild(card);
+            });
+        })
+        .catch(error => {
+            console.error(error);
+            container.innerHTML = '<p style="color: red;">Помилка з\'єднання з сервером.</p>';
+        });
+});
+        
+    </script> -->
+
+    <script>
+
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('products-container');
+    const filter = document.getElementById('category-filter');
+
+    let allProducts = [];
+
+    // 1. Завантажуємо товари
+    fetch('http://localhost:3000/api/products')
+        .then(res => res.json())
+        .then(products => {
+            allProducts = products;
+
+            renderProducts(products);
+            fillCategories(products);
+        })
+        .catch(err => {
+            console.error(err);
+            container.innerHTML = '<p style="color:red;">Помилка серверу</p>';
+        });
+
+    // 2. Рендер карток
+    function renderProducts(products) {
+        container.innerHTML = '';
+
+        if (products.length === 0) {
+            container.innerHTML = '<p>Немає товарів</p>';
+            return;
+        }
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+
+            card.innerHTML = `
+                <p>${product.category}</p>
+<img 
+    src="${product.image ? product.image : 'https://dummyimage.com/150x150/cccccc/000000.png&text=No+Photo'}" 
+    onerror="this.onerror=null; this.src='https://dummyimage.com/150x150/cccccc/000000.png&text=No+Photo';"
+    alt="${product.name || 'Товар'}" 
+    style="width: 150px; height: 150px; object-fit: cover; background-color: #eee;"
+>
+
+
+
+
+                <h3>${product.name}</h3>
+                <p>Ціна: ${product.price} грн</p>
+                <button class="buy-btn" data-id="101" data-name="Бездротова мишка" data-price="850">
+  Купити
+</button>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    // 3. Заповнюємо категорії
+    function fillCategories(products) {
+        const categories = [...new Set(products.map(p => p.category))];
+
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = cat;
+            filter.appendChild(option);
+        });
+    }
+
+    // 4. Фільтр
+    filter.addEventListener('change', () => {
+        const value = filter.value;
+
+        if (value === 'all') {
+            renderProducts(allProducts);
+        } else {
+            const filtered = allProducts.filter(p => p.category === value);
+            renderProducts(filtered);
+        }
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    // 1. Знаходимо контейнер, який точно існує при завантаженні сторінки
+    const container = document.getElementById('products-container');
+
+    // 2. Вішаємо "слухача" на весь контейнер
+    container.addEventListener('click', function(event) {
+        
+        // 3. Перевіряємо, чи клік був саме по елементу з класом 'buy-btn'
+        if (event.target.classList.contains('buy-btn')) {
+            const button = event.target;
+            
+            // Зчитуємо дані товару з кнопки
+            const newProduct = {
+                id: button.dataset.id,
+                name: button.dataset.name,
+                price: Number(button.dataset.price),
+                quantity: 1
+            };
+
+            // Додаємо в кошик
+            addToCart(newProduct);
+            
+            alert(`Товар "${newProduct.name}" успішно додано до кошика! 🛒`);
+        }
+    });
+});
+ 
+
+
+
+
+
+// 1. Ініціалізація кошика: беремо дані з localStorage або створюємо порожній масив
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// 2. Додавання товару до кошика
+function addToCart(product) {
+    // Тут можна додати перевірку: якщо товар вже є, просто збільшити його кількість
+    cart.push(product);
+    saveCart();
+    renderCart();
+}
+
+// 3. Збереження стану
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// 4. Динамічне оновлення інтерфейсу
+function renderCart() {
+    // Очищаємо контейнер кошика в HTML
+    // Проходимося циклом по масиву cart, створюємо елементи та додаємо в DOM
+    // Рахуємо та виводимо фінальну суму замовлення
+    console.log("Кошик перемальовано, суму оновлено!");
+}
+ </script>
+</body>
+</html>
