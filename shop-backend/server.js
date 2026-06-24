@@ -35,7 +35,7 @@ app.get('/', (req, res) => {
       'POST /api/auth/login': 'Admin login (returns JWT token)',
       'GET /api/products': 'Get all products (public)',
       'GET /api/products/:id': 'Get single product (public)',
-      'POST /api/products': 'Create product (admin, multipart/form-data: image, name, description, price)',
+      'POST /api/products': 'Create product (admin, multipart/form-data: image, name, description, price, stock)',
       'PUT /api/products/:id': 'Update product (admin)',
       'DELETE /api/products/:id': 'Delete product (admin)'
     }

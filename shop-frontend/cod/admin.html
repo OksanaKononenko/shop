@@ -19,8 +19,8 @@
     </style>
 </head>
 <body>
-
-   <a href="./index.html">shop</a>/ <a href="./admin.html">admin</a>
+ <a href="./index.html">Online Shop</a>   / <a href="./admin.html">Admin</a>
+    <hr>
 
     <section>
 <form id="loginForm" method="POST">
@@ -33,7 +33,7 @@
 </form>
    </section>
 <section>
-<button id="get-products">Показати товар</button>
+<!-- <button id="get-products">Показати товар</button> -->
  
 
 
@@ -49,15 +49,15 @@
 <label for="category-filter"   >Оберіть категорію:</label>
 <select id="category-filter">
     <option value="all" >Всі товари</option>
-    <option value="electronics" >Електроніка</option>
-    <option value="clothing"  >Одяг</option>
-    <option value="books"  >Книги</option>
+    <option value="category1" >category1</option>
+    <option value="category2"  >category2</option>
+    <option value="category3"  >category3</option>
 </select>
 
 <input type="text" id="name" placeholder="Назва товару">
 <input type="text" id="description" placeholder="Опис">
-<input type="number" id="price" placeholder="Ціна">
-
+<input type="number" id="price" placeholder="Ціна" step="0.01">
+<input type="number" id="stock" placeholder="Кількість" step="1">
 <button id="add-product">Додати товар</button>
 
 <hr>
@@ -140,6 +140,7 @@ function getProducts() {
 
                     <h3>${product.name || 'Без назви'}</h3>
                     <p>${product.description || 'Опис відсутній'}</p>
+                    <p><strong>В наявності:</strong> ${product.stock || '0'}</p>
                     <p><strong>Ціна:</strong> $${product.price ? product.price.toFixed(2) : '0.00'}</p>
                     <button onclick="deleteProduct('${product.id}')">Видалити</button>
                 </div>
@@ -163,14 +164,28 @@ selectElement.addEventListener('change', function(event) {
 document.getElementById('add-product').addEventListener('click', () => {
     // 1. Збираємо всі дані у звичайний JavaScript-об'єкт
  
-
+// Зчитуємо значення з інпуту
+    const stockInput = document.getElementById('stock').value;
+    const stockValue = Number(stockInput);
+    
+    // 🕵️‍♂️ ДОДАЄМО ЦЕЙ РЯДОК ДЛЯ ПЕРЕВІРКИ:
+    console.log("Цифра з форми:", stockInput, "Перетворена на число:", stockValue);
 
     const product = {
         name: document.getElementById('name').value,
         description: document.getElementById('description').value,
         price: Number(document.getElementById('price').value),
-        category: document.getElementById('category-filter').value
+        category: document.getElementById('category-filter').value,
+        stock: stockValue // Передаємо у наш об'єкт
     };
+
+    // const product = {
+    //     name: document.getElementById('name').value,
+    //     description: document.getElementById('description').value,
+    //     price: Number(document.getElementById('price').value),
+    //     category: document.getElementById('category-filter').value,
+    //     stock: Number(document.getElementById('stock').value)
+    // };
 
     const token = localStorage.getItem('authToken');
 
@@ -198,6 +213,7 @@ document.getElementById('add-product').addEventListener('click', () => {
         document.getElementById('description').value = '';
         document.getElementById('price').value = '';
         document.getElementById('category-filter').value = 'all';
+        document.getElementById('stock').value = '';
     })
     .catch(error => alert(error.message));
 });

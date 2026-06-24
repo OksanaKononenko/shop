@@ -33,7 +33,7 @@ router.get('/:id', (req, res) => {
 
 // Admin: create
 router.post('/', auth, upload.single('image'), (req, res) => {
-  const { category, name, description, price } = req.body;
+  const { category, name, description, price, stock } = req.body;
   if (!name || !price) return res.status(400).json({ error: 'name and price are required' });
 
   const product = {
@@ -42,6 +42,7 @@ router.post('/', auth, upload.single('image'), (req, res) => {
     name,
     description: description || '',
     price: parseFloat(price),
+    stock: parseInt(stock) || 0,
     image: req.file ? `/uploads/${req.file.filename}` : null,
     createdAt: new Date().toISOString()
   };
@@ -57,10 +58,11 @@ router.put('/:id', auth, upload.single('image'), (req, res) => {
   const idx = items.findIndex(p => p.id === req.params.id);
   if (idx === -1) return res.status(404).json({ error: 'Product not found' });
 
-  const { name, description, price } = req.body;
+  const { name, description, price, stock } = req.body;
   if (name !== undefined) items[idx].name = name;
   if (description !== undefined) items[idx].description = description;
   if (price !== undefined) items[idx].price = parseFloat(price);
+  if (stock !== undefined) items[idx].stock = parseInt(stock);
   if (req.file) {
     deleteImage(items[idx].image);
     items[idx].image = `/uploads/${req.file.filename}`;

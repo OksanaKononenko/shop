@@ -1,0 +1,130 @@
+         body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        } 
+
+
+
+
+
+
+        /* Контейнер для карток товарів */
+        .products-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+         /* Стилі для картки товару */
+        .product-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 200px;
+            text-align: center;
+        }
+        /* Стилі для зображення товару */
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+/* Стилі для секції кошика */
+
+        /* Стилі для кнопки додавання до кошика */
+        .product-card button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        /* Стилі для кнопки додавання до кошика при наведенні */
+        .product-card button:hover {
+            background-color: #218838;
+        }
+        /* Стилі для кнопки оновлення товарів */
+        #get-products {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+        /* Стилі для контейнера іконки кошика */
+        .cart-icon-container {
+            font-size: 24px;
+        }
+        /* Стилі для лічильника товарів у кошику */
+        .cart-counter {
+            color: red;
+            font-weight: bold;
+        }
+        /* Стилі для кнопки оформлення замовлення */
+        .checkout-btn {
+         padding: 10px 20px; 
+         font-size: 16px; 
+         cursor: pointer; 
+         border-radius: 5px; 
+         background-color: #ffc107; 
+         color: black; border: none;
+        }
+        /* Стилі для секції кошика */
+
+        .cart-section {
+        margin-top: 20px; 
+        padding: 20px;
+        border: 2px solid #ccc;
+        background-color: #fff;
+        border-radius: 8px;}
+        
+
+       /* Робимо кошик бічною панеллю */
+.cart-section {
+    position: fixed; /* Фіксуємо на екрані */
+    top: 0;
+    right: -400px; /* Ховаємо його повністю за правий край екрана */
+    width: 350px;
+    height: 100vh; /* На всю висоту екрана */
+    background-color: #f9f9f9;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1); /* Легка тінь для глибини */
+    padding: 20px;
+    transition: right 0.4s ease; /* Плавний виїзд */
+    z-index: 1000; /* Щоб кошик був поверх усього іншого сайту */
+    overflow-y: auto; /* Додаємо скрол, якщо товарів буде багато */
+}
+
+/* Клас, який буде додавати JS, щоб кошик виїхав */
+.cart-section.open {
+    right: 0;
+}
+
+/* Стилі для кнопки закриття */
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right; /* Притискаємо вправо */
+    color: #333;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+.open-cart-btn {   /* кнопка відкриття кошика */
+    padding: 10px;
+    font-size: 16px;
+}

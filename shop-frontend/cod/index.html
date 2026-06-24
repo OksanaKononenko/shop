@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+    <link rel="stylesheet" href="../style/index.css">
+</head>
+
+<body>
+
+    <a href="./index.html">Online Shop</a>   / <a href="./admin.html">Admin</a>
+    <hr>
+    <!-- Кошик -->
+    <div class="cart-icon-container">
+        <p>🛒 <span id="cart-counter" class="cart-counter">0</span></p>
+        <button class="open-cart-btn" id="open-cart-btn"  >  Відкрити кошик</button>
+    </div>
+
+    <div class="cart-section" id="cart-section"  > 
+         <button id="close-cart-btn" class="close-btn">✖ Закрити кошик</button>
+        <h2>Ваш кошик</h2>
+        <div id="cart-items-container"></div>
+        <h3 style="text-align: right;">
+            Загальна сума: <span id="cart-total-price">0</span> грн
+        </h3>
+
+
+        <button  class="checkout-btn" id="checkout-btn"  >Оформити замовлення</button>   <!-- перехід в кабінет користувача -->
+    </div>
+ <!-- Кінець блоку кошик -->
+
+ 
+<!-- ------------------------------------------------------------------------------------------ -->
+
+    <hr>
+    <select id="category-filter">
+        <option value="all">Всі категорії</option>
+    </select>
+   
+
+
+    <section>
+        <button id="get-products">Оновити товари</button>
+        <div id="products-container" class="products-container"></div>
+    </section>
+
+ <script src="../action/index.js"></script>
+
+</body>
+</html>

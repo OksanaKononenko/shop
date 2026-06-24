@@ -1,56 +1,103 @@
 [
   {
-    "id": "1781679097479",
-    "category": "Категорія 1",
-    "name": "ket",
-    "description": "иьбсьмюм",
-    "price": 9,
-    "image": "./1.png",
-    "createdAt": "2026-06-17T06:51:37.487Z"
-  },
-  {
     "id": "1781680272641",
     "category": "Категорія 2",
-    "name": ".l.l;",
-    "description": "иьбсьмюм",
+    "name": "Товар 2",
+    "description": "Опис товару 2",
     "price": 8,
-    "image": null,
-    "createdAt": "2026-06-17T07:11:12.641Z"
+    "image": "../images/1.png",
+    "createdAt": "2026-06-17T07:11:12.641Z",
+    "stock": 10,
+    "_comment": "кількість товару на складі"
   },
   {
     "id": "1781683418881",
     "category": "Категорія 1",
-    "name": "jjlkl",
-    "description": "иьбсьмюм",
+    "name": " Товар 3",
+    "description": "Опис товару 3",
     "price": 7,
-    "image": null,
-    "createdAt": "2026-06-17T08:03:38.900Z"
+    "image": "  ../images/1.png",
+    "createdAt": "2026-06-17T08:03:38.900Z",
+    "stock": 15
   },
   {
     "id": "1781697261299",
-    "category": "electronics",
-    "name": "jjlkl",
-    "description": "ціі",
+    "category": "category1",
+    "name": "Товар 4",
+    "description": "Опис товару 4",
     "price": 3,
-    "image": null,
-    "createdAt": "2026-06-17T11:54:21.299Z"
+    "image": "../images/1.png",
+    "createdAt": "2026-06-17T11:54:21.299Z",
+    "stock": 15
   },
   {
     "id": "1781799388916",
-    "category": "electronics",
-    "name": "ket",
-    "description": "ціі",
+    "category": "category1",
+    "name": "Товар 5",
+    "description": "Опис товару 5",
     "price": 4,
-    "image": null,
-    "createdAt": "2026-06-18T16:16:28.930Z"
+    "image": "  ../images/1.png",
+    "createdAt": "2026-06-18T16:16:28.930Z",
+    "stock": 15
   },
   {
     "id": "1781799414425",
-    "category": "clothing",
-    "name": "jjlkl",
-    "description": "ціі",
+    "category": "category2",
+    "name": "Товар 6",
+    "description": "Опис товару 6",
     "price": 18,
+    "image": "../images/1.png",
+    "createdAt": "2026-06-18T16:16:54.425Z",
+    "stock": 15
+  },
+  {
+    "id": "1781922790937",
+    "category": "category1",
+    "name": "Товар 7",
+    "description": "Опис товару 7",
+    "price": 5,
+    "image": "../images/1.png",
+    "createdAt": "2026-06-20T02:33:11.145Z",
+    "stock": 15
+  },
+  {
+    "id": "1782061150729",
+    "category": "category3",
+    "name": "Товар 8",
+    "description": "Опис товару 8",
+    "price": 0.27,
+    "image": "../images/1.png",
+    "createdAt": "2026-06-21T16:59:10.808Z",
+    "stock": 15
+  },
+  {
+    "id": "1782061878948",
+    "category": " category1",
+    "name": "Товар 10",
+    "description": "Опис товару 10",
+    "price": 0.06,
+    "image": "../images/1.png",
+    "createdAt": "2026-06-21T17:11:18.948Z",
+    "stock": 15
+  },
+  {
+    "id": "1782121615875",
+    "category": "category3",
+    "name": "Товар 11",
+    "description": "Опис товару 11",
+    "price": 0.6,
+    "stock": 16,
+    "image": "../images/1.png",
+    "createdAt": "2026-06-22T09:46:55.875Z"
+  },
+  {
+    "id": "1782251141426",
+    "category": "category1",
+    "name": "р",
+    "description": "ціі",
+    "price": 0.29,
+    "stock": 12,
     "image": null,
-    "createdAt": "2026-06-18T16:16:54.425Z"
+    "createdAt": "2026-06-23T21:45:41.426Z"
   }
 ]
